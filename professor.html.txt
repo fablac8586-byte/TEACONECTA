@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel do Professor</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: #f4f6f8;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.salvar { background: #4CAF50; color: white; }
+.voltar { background: #999; color: white; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Criar Material</h2>
+
+    <input id="titulo" placeholder="Título">
+
+    <select id="tipo">
+      <option value="texto">Texto</option>
+      <option value="video">Vídeo</option>
+    </select>
+
+    <textarea id="conteudo" placeholder="Conteúdo"></textarea>
+
+    <button class="salvar" onclick="salvar()">Salvar</button>
+    <button class="voltar" onclick="voltar()">Voltar</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "COLE_AQUI",
+  authDomain: "conectatea-bbd60.firebaseapp.com",
+  projectId: "conectatea-bbd60",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.salvar = async function () {
+  const titulo = document.getElementById("titulo").value;
+  const tipo = document.getElementById("tipo").value;
+  const conteudo = document.getElementById("conteudo").value;
+
+  await addDoc(collection(db, "materiais"), {
+    titulo,
+    tipo,
+    conteudo
+  });
+
+  alert("Material enviado!");
+}
+
+window.voltar = function(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
+}

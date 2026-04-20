@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>ConectaTEA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+}
+
+.container {
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.professor { background: #4CAF50; color: white; }
+.aluno { background: #2196F3; color: white; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>ConectaTEA</h1>
+
+  <div class="card">
+    <h3>Sou Professor</h3>
+    <button class="professor" onclick="irProfessor()">Acessar</button>
+  </div>
+
+  <div class="card">
+    <h3>Sou Aluno</h3>
+    <button class="aluno" onclick="irAluno()">Acessar</button>
+  </div>
+</div>
+
+<script>
+function irProfessor(){
+  window.location.href = "professor.html";
+}
+
+function irAluno(){
+  window.location.href = "aluno.html";
+}
+</script>
+
+</body>
+</html>

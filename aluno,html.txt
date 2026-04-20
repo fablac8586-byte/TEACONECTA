@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Área do Aluno</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: #f4f6f8;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+  background: #999;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Conteúdos</h2>
+
+  <div id="materiais">Carregando...</div>
+
+  <button onclick="voltar()">Voltar</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "COLE_AQUI",
+  authDomain: "conectatea-bbd60.firebaseapp.com",
+  projectId: "conectatea-bbd60",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function carregar() {
+  const container = document.getElementById("materiais");
+  container.innerHTML = "";
+
+  const snapshot = await getDocs(collection(db, "materiais"));
+
+  snapshot.forEach(doc => {
+    const data = doc.data();
+
+    const div = document.createElement("div");
+    div.classList.add("card");
+
+    if (data.tipo === "video") {
+      div.innerHTML = `
+        <h3>${data.titulo}</h3>
+        <iframe src="${data.conteudo}" width="100%"></iframe>
+      `;
+    } else {
+      div.innerHTML = `
+        <h3>${data.titulo}</h3>
+        <p>${data.conteudo}</p>
+      `;
+    }
+
+    container.appendChild(div);
+  });
+}
+
+carregar();
+
+window.voltar = function(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
